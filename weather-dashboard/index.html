@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101923" />
+  <meta name="description" content="A clear, live weather forecast for your next five days." />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <a class="back-link" href="../project.html"><span aria-hidden="true">←</span> Projects</a>
+      <p class="brand"><span class="brand-mark" aria-hidden="true">☼</span> SKY / FORECAST</p>
+      <span class="live-label"><span aria-hidden="true"></span> LIVE WEATHER</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR WINDOW TO THE WEATHER</p>
+      <h1 id="page-title">A little more <span>clarity.</span></h1>
+      <p class="intro-copy">A thoughtful forecast for wherever the day takes you.</p>
+      <form class="search-form" id="search-form" role="search">
+        <label class="sr-only" for="city-search">Search for a city</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="city-search" name="city" type="search" placeholder="Search a city…" autocomplete="off" required />
+        <button type="submit">Find city <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="search-hint">Try a city name like “Tokyo” or “Reykjavik”.</p>
+    </section>
+
+    <p class="status-message" id="status-message" role="status" aria-live="polite">Getting the latest forecast…</p>
+
+    <div class="weather-content" id="weather-content" hidden>
+      <section class="current-card" aria-labelledby="city-name">
+        <div class="current-main">
+          <div class="location-line">
+            <span class="location-pin" aria-hidden="true">⌖</span>
+            <h2 id="city-name"></h2>
+          </div>
+          <p class="local-time" id="local-time"></p>
+          <div class="current-reading">
+            <span class="current-icon" id="current-icon" aria-hidden="true"></span>
+            <p class="temperature" id="temperature"></p>
+          </div>
+          <p class="conditions" id="conditions"></p>
+          <p class="feels-like" id="feels-like"></p>
+        </div>
+        <div class="current-aside">
+          <p class="aside-label">THE DAY, AT A GLANCE</p>
+          <p class="day-summary" id="day-summary"></p>
+          <div class="sun-times">
+            <div><span aria-hidden="true">↗</span><p class="aside-label">SUNRISE</p><p id="sunrise"></p></div>
+            <div><span aria-hidden="true">↘</span><p class="aside-label">SUNSET</p><p id="sunset"></p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="details-grid" aria-label="Current weather details">
+        <article class="detail-card">
+          <div class="detail-heading"><span aria-hidden="true">◉</span><p>Humidity</p></div>
+          <p class="detail-value" id="humidity"></p>
+          <p class="detail-note">Relative humidity</p>
+        </article>
+        <article class="detail-card">
+          <div class="detail-heading"><span aria-hidden="true">≋</span><p>Wind</p></div>
+          <p class="detail-value" id="wind"></p>
+          <p class="detail-note">Current wind speed</p>
+        </article>
+        <article class="detail-card">
+          <div class="detail-heading"><span aria-hidden="true">☂</span><p>Rain chance</p></div>
+          <p class="detail-value" id="rain-chance"></p>
+          <p class="detail-note">Next few hours</p>
+        </article>
+        <article class="detail-card">
+          <div class="detail-heading"><span aria-hidden="true">✳</span><p>UV index</p></div>
+          <p class="detail-value" id="uv-index"></p>
+          <p class="detail-note" id="uv-note"></p>
+        </article>
+      </section>
+
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">LOOKING AHEAD</p><h2 id="forecast-heading">The next five days</h2></div>
+          <p class="section-note">A little planning goes a long way.</p>
+        </div>
+        <div class="forecast-list" id="forecast-list"></div>
+      </section>
+
+      <footer class="source-note">Forecast data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Refreshes when you search a city</footer>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
