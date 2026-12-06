@@ -1,83 +1,99 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kurucz Emil</title>
+  <meta name="description" content="Portofoliul personal al lui Kurucz Emil: competențe, proiecte și date de contact." />
+  <meta name="theme-color" content="#10131d" />
+  <title>Kurucz Emil — Portofoliu personal</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 </head>
 <body>
-  <button class="toggle-btn" onclick="toggleDarkMode()">Dark Mode</button>
+  <a class="skip-link" href="#continut">Sari la conținut</a>
 
+  <nav class="site-nav" aria-label="Navigare principală">
+    <a class="wordmark" href="index.html" aria-label="Kurucz Emil — pagina principală">KE<span>.</span></a>
+    <div class="nav-links">
+      <a href="#despre">Despre</a>
+      <a href="#competente">Competențe</a>
+      <a href="project.html">Proiecte</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+      <span>Mod întunecat</span>
+    </button>
+  </nav>
 
-
-
-  <div class="container">
-    <header data-aos="fade-down">
-      <img src="eu.jpeg" alt="Poza mea" class="profile-pic" />
-      <h1>Kurucz Emil</h1>
-      <p>Ghidul meu personal și profesional, pe scurt.</p>
-    </header>
-
-
-
-    <section data-aos="fade-right">
-      <h2>🧠 Despre mine</h2>
-      <p>Sunt o persoană pasionată de inovație, dezvoltare personală și gândire liberă.</p>
+  <main id="continut" class="page-shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PORTOFOLIU PERSONAL <span class="eyebrow-divider">/</span> ROMÂNIA</p>
+        <h1 id="hero-title">Salut, sunt<br /><span>Kurucz Emil.</span></h1>
+        <p class="hero-intro">Sunt o persoană pasionată de inovație, dezvoltare personală și gândire liberă.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="project.html">Descoperă proiectele <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="mailto:nadekillyt@gmail.com">Hai să vorbim <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-note">Curiozitate, idei și lucruri construite pas cu pas.</p>
+      </div>
+      <div class="hero-portrait">
+        <div class="portrait-frame">
+          <img src="eu.jpeg" alt="Kurucz Emil" class="profile-pic" />
+        </div>
+        <span class="portrait-caption">Bun venit în spațiul meu digital.</span>
+      </div>
+      <span class="hero-index" aria-hidden="true">01 — 02</span>
     </section>
 
-
-    <section data-aos="fade-left">
-      <h2>🛠️ Competențe</h2>
-      <ul>
-        <li>HTML, CSS, C++, JavaScript</li>
-        <li>Linux & Windows</li>
-        <li>UI/UX Design</li>
-        <li>Comunicare & coaching</li>
-      </ul>
-    </section>
-    
-<section data-aos="fade-right">
-  <a href="project.html" class="button">📁 Proiectele mele</a>
-</section>
-
-    <section data-aos="fade-right">
-      <h2>📬 Contact</h2>
-      <a href="mailto:nadekillyt@gmail.com" class="button">Scrie-mi un email</a>
+    <section class="content-section about-section" id="despre" aria-labelledby="about-title">
+      <div class="section-heading" data-reveal="left">
+        <p class="eyebrow">01 / DESPRE</p>
+        <h2 id="about-title">Puțin despre mine</h2>
+      </div>
+      <div class="section-body" data-reveal="right">
+        <p class="large-copy">Îmi place să explorez idei noi și să învăț continuu — de la dezvoltare web la felul în care designul poate face tehnologia mai ușor de folosit.</p>
+        <p>Acest portofoliu reunește câteva dintre proiectele mele personale și competențele pe care le dezvolt.</p>
+      </div>
     </section>
 
-    
-    <section data-aos="fade-right">
-      <a href="https://www.linkedin.com/in/nadekill/" class="button" target="_blank">💼 LinkedIn</a>
-
+    <section class="content-section skills-section" id="competente" aria-labelledby="skills-title">
+      <div class="section-heading" data-reveal="left">
+        <p class="eyebrow">02 / CU CE LUCREZ</p>
+        <h2 id="skills-title">Competențe</h2>
+      </div>
+      <div class="section-body" data-reveal="right">
+        <ul class="skill-list" aria-label="Competențe">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>C++</li>
+          <li>Linux &amp; Windows</li>
+          <li>UI/UX Design</li>
+          <li>Comunicare &amp; coaching</li>
+        </ul>
+      </div>
     </section>
 
-
-    <section data-aos="fade-right">
-    <a href="https://buymeacoffee.com/nadekill" class="button"> 🚀Suport me with a coffee ! </a>
-  </section>
-
-
-    <section data-aos="fade-left">
-    <a class="button" href="cv.pdf" download>📄 Descarcă CV-ul meu</a>
+    <section class="contact-panel" id="contact" aria-labelledby="contact-title">
+      <div data-reveal="left">
+        <p class="eyebrow">PĂSTRĂM LEGĂTURA</p>
+        <h2 id="contact-title">Ai o idee? Scrie-mi.</h2>
+        <p>Sunt disponibil pe email și LinkedIn.</p>
+      </div>
+      <div class="contact-actions" data-reveal="right">
+        <a class="button button-primary" href="mailto:nadekillyt@gmail.com">Trimite un email <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://www.linkedin.com/in/nadekill/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="cv.pdf" download>Descarcă CV-ul <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
+  </main>
 
+  <footer class="site-footer">
+    <a class="coffee-link" href="https://buymeacoffee.com/nadekill" target="_blank" rel="noopener noreferrer">Susține-mă cu o cafea <span aria-hidden="true">↗</span></a>
+    <p>© 2026 Kurucz Emil <span aria-hidden="true">·</span> Cu drag, din România.</p>
+  </footer>
 
-    <footer data-aos="fade-up">
-      © 2025 Kurucz Emil. Cu drag, din România.
-    </footer>
-  </div>
-
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="script.js"></script>
-  <script>
-    AOS.init({
-      once: true,
-      duration: 2500,
-      easing: "ease-out"
-    });
-  </script>
 </body>
 </html>
