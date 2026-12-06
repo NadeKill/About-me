@@ -1,64 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kurucz Emil - Proiecte</title>
+  <meta name="description" content="Proiectele personale realizate de Kurucz Emil." />
+  <meta name="theme-color" content="#10131d" />
+  <title>Proiecte — Kurucz Emil</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 </head>
 <body>
-  
-  <section>
-  <button class="toggle-btn" onclick="toggleDarkMode()">Dark Mode</button>
-  </section>
+  <a class="skip-link" href="#continut">Sari la conținut</a>
 
+  <nav class="site-nav" aria-label="Navigare principală">
+    <a class="wordmark" href="index.html" aria-label="Kurucz Emil — pagina principală">KE<span>.</span></a>
+    <div class="nav-links">
+      <a href="index.html#despre">Despre</a>
+      <a href="index.html#competente">Competențe</a>
+      <a href="project.html" aria-current="page">Proiecte</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+      <span>Mod întunecat</span>
+    </button>
+  </nav>
 
-  <section>
-    <a href="index.html" class="button"> 📁 Înapoi la pagina principală</a>
-  </section>
+  <main id="continut" class="page-shell projects-page">
+    <header class="projects-hero">
+      <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Pagina principală</a>
+      <p class="eyebrow">PORTOFOLIU / SELECȚIE</p>
+      <h1>Proiecte <span>personale.</span></h1>
+      <p class="projects-intro">Câteva dintre proiectele la care am lucrat și pe care le poți explora.</p>
+    </header>
 
-<div class="container">
+    <section class="project-grid" aria-label="Proiectele mele">
+      <article class="project-card project-card-featured" data-reveal="up">
+        <div class="project-card-top">
+          <span class="project-number">01</span>
+          <span class="project-type">WEB</span>
+        </div>
+        <div class="project-card-content">
+          <h2>Restaurant Model</h2>
+          <p>Un concept de website pentru restaurant, cu tematică sushi.</p>
+          <a class="project-link" href="restaorant-sushi/index.html">Vezi proiectul <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
 
-<body>
-  <header data-aos="fade-down">
-    <h1>Proiectele Personale</h1>
-    <p>Aici puteti vedea unele proiecte facute de mine.</p>
-  </header>
-  
- <section>
-    <a href="https://buymeacoffee.com/nadekill" class="button"> 🚀Suport me with a coffee ! </a>
-  </section>
-  
-  <section data-aos="fade-right">
-    <h2>📝 Additional Information</h2>
-    <p>Aici poți găsi informații suplimentare despre mine, proiectele mele și alte activități interesante.</p>
-  </section>
+      <article class="project-card" data-reveal="up">
+        <div class="project-card-top">
+          <span class="project-number">02</span>
+          <span class="project-type">WEB</span>
+        </div>
+        <div class="project-card-content">
+          <h2>AyanDrop</h2>
+          <p>Descoperă proiectul AyanDrop.</p>
+          <a class="project-link" href="https://www.ayandrop.shop/" target="_blank" rel="noopener noreferrer">Vizitează site-ul <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
 
-  <section data-aos="fade-left">
-    <h2>📂 Proiecte</h2>
-    <ul>
-      <li>Proiect  1: <a href="../About-me/restaorant-sushi/index.html"><strong>Restaurant Model</strong></a></li>
-      <li>Proiect 2: <a href="https://www.ayandrop.shop/"><strong>AyanDrop</strong></a></li>
-      <li>Proiect 3: <a href="https://nadekill.github.io/LumenGrove/"><strong>Lumen Grove</strong></a></li>
-      <li>Proiect 4: <a href="study-planner/index.html"><strong>Study Planner</strong></a> — organize subjects, deadlines, and priorities.</li>
-      <li>Proiect 5: <a href="weather-dashboard/index.html"><strong>Weather Dashboard</strong></a> — live conditions and a five-day forecast for any city.</li>
-    </ul>
-  </section>
+      <article class="project-card" data-reveal="up">
+        <div class="project-card-top">
+          <span class="project-number">03</span>
+          <span class="project-type">WEB</span>
+        </div>
+        <div class="project-card-content">
+          <h2>Lumen Grove</h2>
+          <p>Descoperă proiectul Lumen Grove.</p>
+          <a class="project-link" href="https://nadekill.github.io/LumenGrove/" target="_blank" rel="noopener noreferrer">Vizitează site-ul <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
 
-  <footer data-aos="fade-up">
-    <p>© 2025 Kurucz Emil. Cu drag, din România.</p>
+      <article class="project-card" data-reveal="up">
+        <div class="project-card-top">
+          <span class="project-number">04</span>
+          <span class="project-type">PLANIFICARE</span>
+        </div>
+        <div class="project-card-content">
+          <h2>Study Planner</h2>
+          <p>Organizează materiile, termenele-limită și prioritățile.</p>
+          <a class="project-link" href="study-planner/index.html">Vezi proiectul <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card" data-reveal="up">
+        <div class="project-card-top">
+          <span class="project-number">05</span>
+          <span class="project-type">INFORMAȚII METEO</span>
+        </div>
+        <div class="project-card-content">
+          <h2>Weather Dashboard</h2>
+          <p>Condiții meteo actuale și prognoză pe cinci zile pentru orice oraș.</p>
+          <a class="project-link" href="weather-dashboard/index.html">Vezi proiectul <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card project-card-note" data-reveal="up">
+        <div class="note-mark" aria-hidden="true">✳</div>
+        <p>Fiecare proiect e un prilej de a explora, de a exersa și de a învăța ceva nou.</p>
+        <a class="project-link" href="mailto:nadekillyt@gmail.com">Hai să vorbim <span aria-hidden="true">→</span></a>
+      </article>
+    </section>
+
+    <section class="projects-cta" aria-labelledby="projects-contact-title">
+      <div data-reveal="left">
+        <p class="eyebrow">URMĂTORUL PAS</p>
+        <h2 id="projects-contact-title">Vrei să afli mai multe?</h2>
+      </div>
+      <a class="button button-primary" data-reveal="right" href="mailto:nadekillyt@gmail.com">Scrie-mi un email <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="coffee-link" href="https://buymeacoffee.com/nadekill" target="_blank" rel="noopener noreferrer">Susține-mă cu o cafea <span aria-hidden="true">↗</span></a>
+    <p>© 2026 Kurucz Emil <span aria-hidden="true">·</span> Cu drag, din România.</p>
   </footer>
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="script.js"></script>
-  <script>
-    AOS.init({
-      once: true,
-      duration: 2500,
-      easing: "ease-out"
-    });
-  </script>
 </body>
 </html>
