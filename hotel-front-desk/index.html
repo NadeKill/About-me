@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A fictional, interactive hotel front-desk workflow demo." />
+  <meta name="theme-color" content="#f5f4ef" />
+  <title>Staywell Desk — Hotel operations demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Hotel workspace">
+      <a class="brand" href="#view-overview" data-go="overview" aria-label="Staywell Desk overview"><span class="brand-mark" aria-hidden="true">S</span><span>staywell<span class="brand-light"> desk</span></span></a>
+      <div class="property-switcher"><span class="property-avatar" aria-hidden="true">LH</span><span><strong>Linden House</strong><small>Demo property · 28 rooms</small></span><span class="switcher-caret" aria-hidden="true">⌄</span></div>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="primary-nav" aria-label="Hotel modules">
+        <button class="nav-item is-active" type="button" data-view="overview" aria-current="page"><span aria-hidden="true">▦</span> Overview</button>
+        <button class="nav-item" type="button" data-view="reservations"><span aria-hidden="true">▤</span> Reservations <span class="nav-count" id="pending-count">3</span></button>
+        <button class="nav-item" type="button" data-view="room-service"><span aria-hidden="true">♨</span> Room service</button>
+        <button class="nav-item" type="button" data-view="housekeeping"><span aria-hidden="true">✦</span> Housekeeping</button>
+        <button class="nav-item" type="button" data-view="guest-checkin"><span aria-hidden="true">▧</span> Guest check-in</button>
+        <button class="nav-item" type="button" data-view="restaurant"><span aria-hidden="true">◒</span> Restaurant POS</button>
+        <button class="nav-item" type="button" data-view="facilities"><span aria-hidden="true">⌂</span> Facilities</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="staff-card"><span class="staff-avatar">AM</span><span><strong>Alex Morgan</strong><small>Front desk · Demo</small></span><span class="online-dot" aria-label="Demo profile"></span></div>
+        <a class="back-portfolio" href="../project.html">← Back to portfolio</a>
+      </div>
+    </aside>
+    <main id="main-content" class="main-content">
+      <header class="topbar"><div class="breadcrumbs"><span>Linden House</span><span aria-hidden="true">/</span><strong id="current-module">Overview</strong></div><div class="topbar-actions"><span class="demo-pill"><span aria-hidden="true">●</span> INTERACTIVE DEMO</span><span class="today-label" id="today-label">Today</span></div></header>
+      <div class="demo-notice" role="note"><span aria-hidden="true">ⓘ</span><p><strong>Demo environment.</strong> Everything here uses fictional sample data. Scanning, room charges, and bookings are simulations only; nothing is sent to a payment provider or external service.</p></div>
+
+      <section class="view is-visible" id="view-overview" data-panel="overview" aria-labelledby="overview-title">
+        <div class="page-heading"><div><p class="eyebrow">MONDAY · FRONT DESK</p><h1 id="overview-title">Good morning, Alex <span aria-hidden="true">✦</span></h1><p class="page-subtitle">A clear view of today at Linden House.</p></div><button class="primary-button" type="button" data-go="reservations">Review arrivals <span aria-hidden="true">→</span></button></div>
+        <div class="stats-grid" aria-label="Today's hotel summary">
+          <article class="stat-card"><span class="stat-icon stat-sage" aria-hidden="true">↗</span><div><p>Occupancy</p><strong>82<span>%</span></strong><small>23 of 28 rooms</small></div><span class="stat-trend">+4.2%</span></article>
+          <article class="stat-card"><span class="stat-icon stat-peach" aria-hidden="true">⇥</span><div><p>Arrivals today</p><strong id="arrival-stat">8</strong><small id="arrivals-pending-label">3 need review</small></div><span class="stat-trend">On track</span></article>
+          <article class="stat-card"><span class="stat-icon stat-lilac" aria-hidden="true">⇤</span><div><p>Departures</p><strong>5</strong><small>2 rooms to turn over</small></div><span class="stat-trend">By 11:00</span></article>
+          <article class="stat-card"><span class="stat-icon stat-blue" aria-hidden="true">◷</span><div><p>Open tasks</p><strong id="open-task-stat">4</strong><small>Across housekeeping</small><span class="stat-trend">View tasks</span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel arrivals-panel" aria-labelledby="arrivals-title"><div class="panel-heading"><div><p class="eyebrow">GUESTS CHECKING IN</p><h2 id="arrivals-title">Today's arrivals</h2></div><button class="text-button" type="button" data-go="reservations">All reservations <span aria-hidden="true">→</span></button></div><div id="arrival-list" class="arrival-list"></div></section>
+          <aside class="panel activity-panel" aria-labelledby="activity-title"><div class="panel-heading"><div><p class="eyebrow">LIVE AT THE DESK</p><h2 id="activity-title">Quick glance</h2></div><span class="live-status"><span></span> LIVE DEMO</span></div>
+            <div class="glance-row"><span class="glance-icon">♨</span><span><strong id="service-order-count">0</strong><small>Room service orders</small></span><button type="button" class="arrow-button" data-go="room-service" aria-label="Open room service">→</button></div>
+            <div class="glance-row"><span class="glance-icon glance-violet">⌂</span><span><strong id="facility-booking-count">2</strong><small>Facility bookings today</small></span><button type="button" class="arrow-button" data-go="facilities" aria-label="Open facilities">→</button></div>
+            <div class="glance-row"><span class="glance-icon glance-amber">▧</span><span><strong id="room-charge-count">0</strong><small>Simulated room charges</small></span><button type="button" class="arrow-button" data-go="restaurant" aria-label="Open restaurant POS">→</button></div>
+            <div class="tip-box"><span aria-hidden="true">✦</span><p><strong>One desk, many workflows.</strong><br />Try a room charge or tick off a housekeeping task. Your demo changes stay in this browser.</p></div>
+          </aside>
+        </div>
+        <p class="data-footnote">Sample data is fictional. Changes save locally on this device only.</p>
+      </section>
+
+      <section class="view" id="view-reservations" data-panel="reservations" aria-labelledby="reservations-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">DIRECT ONLINE BOOKING · ARRIVALS</p><h1 id="reservations-title">Reservations</h1><p class="page-subtitle">Review website bookings and prepare the front desk for arrivals.</p></div><span class="date-chip">Today · 08:42</span></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Booking review</h2><p class="muted-copy">Confirm or decline sample bookings to see the workflow.</p></div><span class="booking-summary" id="booking-summary">3 awaiting review</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Guest</th><th>Stay</th><th>Room</th><th>Source</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="reservation-rows"></tbody></table></div>
+        </div>
+        <div class="info-strip"><span aria-hidden="true">↗</span><p><strong>Direct Online Booking</strong> is represented with fictional reservations. No external booking engine is connected.</p></div>
+      </section>
+
+      <section class="view" id="view-room-service" data-panel="room-service" aria-labelledby="room-service-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">ROOMSERVICE · GUEST ORDERS</p><h1 id="room-service-title">Room service</h1><p class="page-subtitle">Create a sample order and choose how it is settled.</p></div><span class="date-chip">Kitchen open · until 22:00</span></div>
+        <div class="two-column">
+          <section class="panel" aria-labelledby="new-order-title"><div class="panel-heading"><div><p class="eyebrow">NEW ORDER</p><h2 id="new-order-title">Guest request</h2></div><span class="panel-icon">♨</span></div>
+            <form id="room-service-form" class="form-grid">
+              <label for="service-room">Room<select id="service-room" name="room"><option>204</option><option>108</option><option>312</option><option>215</option></select></label>
+              <label for="service-item">Menu item<select id="service-item" name="item"><option value="Continental breakfast" data-price="18">Continental breakfast · €18</option><option value="Club sandwich" data-price="16">Club sandwich · €16</option><option value="Seasonal fruit plate" data-price="12">Seasonal fruit plate · €12</option><option value="Sparkling water" data-price="5">Sparkling water · €5</option></select></label>
+              <label for="service-quantity">Quantity<input id="service-quantity" name="quantity" type="number" min="1" max="8" value="1" /></label>
+              <fieldset class="choice-field"><legend>Payment simulation</legend><label class="radio-option"><input type="radio" name="settlement" value="pay now" checked /> Pay at delivery</label><label class="radio-option"><input type="radio" name="settlement" value="room charge" /> Charge to room</label></fieldset>
+              <button class="primary-button" type="submit">Place demo order <span aria-hidden="true">→</span></button>
+            </form>
+          </section>
+          <section class="panel" aria-labelledby="orders-title"><div class="panel-heading"><div><p class="eyebrow">KITCHEN QUEUE</p><h2 id="orders-title">Recent orders</h2></div><span class="soft-count" id="orders-total">0 orders</span></div><div id="service-orders" class="stack-list"></div><p class="empty-note" id="orders-empty">No orders yet. Create one to start the demo flow.</p></section>
+        </div>
+        <p class="data-footnote">No payment is collected. “Charge to room” only adds a fictional line to the local demo folio.</p>
+      </section>
+
+      <section class="view" id="view-housekeeping" data-panel="housekeeping" aria-labelledby="housekeeping-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">HOUSEKEEPING · ROOM READINESS</p><h1 id="housekeeping-title">Housekeeping</h1><p class="page-subtitle">Coordinate room turns, minibar stock, and maintenance notes.</p></div><span class="date-chip">Floor 2 · 4 tasks</span></div>
+        <div class="dashboard-grid housekeeping-grid">
+          <section class="panel" aria-labelledby="tasks-title"><div class="panel-heading"><div><p class="eyebrow">ROOM TURNOVER</p><h2 id="tasks-title">Cleaning schedule</h2></div><span class="soft-count" id="task-count">4 open</span></div><div id="housekeeping-tasks" class="task-list"></div></section>
+          <section class="panel" aria-labelledby="inventory-title"><div class="panel-heading"><div><p class="eyebrow">MINIBAR & SUPPLIES</p><h2 id="inventory-title">Inventory check</h2></div><span class="panel-icon">▤</span></div><div id="inventory-list" class="inventory-list"></div><p class="inventory-footnote">Counts are a local demo tally, not a live stock system.</p></section>
+        </div>
+        <div class="panel defect-panel"><div class="panel-heading"><div><p class="eyebrow">MAINTENANCE HANDOFF</p><h2>Report a room issue</h2><p class="muted-copy">Describe a defect for reception. No image upload is enabled in this demo.</p></div><span class="panel-icon panel-icon-warn">!</span></div>
+          <form id="defect-form" class="defect-form"><label for="defect-room">Room<select id="defect-room" name="room"><option>204</option><option>108</option><option>312</option><option>215</option></select></label><label for="defect-description">Issue description<input id="defect-description" name="description" maxlength="120" placeholder="e.g. Reading lamp needs a new bulb" required /></label><button class="secondary-button" type="submit">Log demo issue</button></form>
+          <div class="photo-demo-row"><button class="secondary-button attach-photo-button" id="attach-sample-photo" type="button" aria-pressed="false">＋ Attach sample photo to next issue</button><span>No real image selected or uploaded. This adds a demo placeholder only.</span></div>
+          <div id="defect-list" class="defect-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-guest-checkin" data-panel="guest-checkin" aria-labelledby="checkin-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">SCANID · ARRIVAL DESK</p><h1 id="checkin-title">Guest check-in</h1><p class="page-subtitle">See how a sample guest registration could flow at the desk.</p></div><span class="date-chip">No scanner connected</span></div>
+        <div class="two-column checkin-grid">
+          <section class="panel scan-panel"><div class="scan-art" aria-hidden="true"><span>▣</span><i></i></div><p class="eyebrow">SAMPLE SCAN</p><h2>Fill with demo guest</h2><p class="muted-copy">This button inserts fictional sample details. There is no camera access, OCR, or ID image capture.</p><button class="primary-button" id="fill-sample-guest" type="button">Use sample scan <span aria-hidden="true">→</span></button><div class="privacy-note"><span aria-hidden="true">⌑</span><span>Sample details are shown only in this form and are not saved.</span></div></section>
+          <section class="panel" aria-labelledby="guest-form-title"><div class="panel-heading"><div><p class="eyebrow">REGISTRATION CARD</p><h2 id="guest-form-title">Guest details</h2></div><span class="soft-count">SIMULATED</span></div>
+            <form id="guest-form" class="form-grid guest-form">
+              <label for="guest-name">Full name<input id="guest-name" name="guestName" autocomplete="off" placeholder="Filled from sample only" readonly /></label>
+              <label for="guest-nationality">Nationality<input id="guest-nationality" name="nationality" autocomplete="off" placeholder="—" readonly /></label>
+              <label for="guest-document">Document reference<input id="guest-document" name="document" autocomplete="off" placeholder="—" readonly /></label>
+              <label for="guest-room">Assigned room<select id="guest-room" name="room"><option>204</option><option>108</option><option>312</option><option>215</option></select></label>
+              <label for="guest-arrival">Arrival date<input id="guest-arrival" name="arrival" type="date" /></label>
+              <button class="primary-button" type="submit">Complete demo check-in <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="form-feedback" id="guest-feedback" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+        <div class="info-strip"><span aria-hidden="true">ⓘ</span><p>Actual identity documents contain sensitive personal information. This prototype does not capture, scan, transmit, or store real IDs.</p></div>
+      </section>
+
+      <section class="view" id="view-restaurant" data-panel="restaurant" aria-labelledby="restaurant-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">BOOKING CONNECTION POS · FOLIO</p><h1 id="restaurant-title">Restaurant POS</h1><p class="page-subtitle">Simulate a restaurant purchase attached to a guest room.</p></div><span class="date-chip">Table service · Demo</span></div>
+        <div class="two-column">
+          <section class="panel" aria-labelledby="pos-title"><div class="panel-heading"><div><p class="eyebrow">POST A CHARGE</p><h2 id="pos-title">Guest check</h2></div><span class="panel-icon">◒</span></div>
+            <form id="pos-form" class="form-grid">
+              <label for="pos-room">Guest room<select id="pos-room" name="room"><option>204</option><option>108</option><option>312</option><option>215</option></select></label>
+              <label for="pos-item">Menu item<select id="pos-item" name="item"><option value="Dinner for two" data-price="64">Dinner for two · €64</option><option value="House breakfast" data-price="22">House breakfast · €22</option><option value="Garden lunch" data-price="38">Garden lunch · €38</option><option value="Coffee & pastry" data-price="9">Coffee & pastry · €9</option></select></label>
+              <label class="checkbox-option package-option"><input id="package-included" type="checkbox" /> Included in meal package <small>Records as package-covered; no room charge.</small></label>
+              <button class="primary-button" type="submit">Post demo check <span aria-hidden="true">→</span></button>
+            </form>
+          </section>
+          <section class="panel" aria-labelledby="folio-title"><div class="panel-heading"><div><p class="eyebrow">LOCAL DEMO LEDGER</p><h2 id="folio-title">Room folio activity</h2></div><span class="soft-count" id="folio-total">0 entries</span></div><div id="folio-list" class="stack-list"></div><p class="empty-note" id="folio-empty">No simulated charges yet.</p></section>
+        </div>
+        <p class="data-footnote">No card details, payment processing, or real hotel POS integration. Room-charge entries are fictional and stored locally.</p>
+      </section>
+
+      <section class="view" id="view-facilities" data-panel="facilities" aria-labelledby="facilities-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">FACILITIES · GUEST EXPERIENCES</p><h1 id="facilities-title">Facilities</h1><p class="page-subtitle">Schedule an amenity visit and simulate reception billing.</p></div><span class="date-chip">Open until 21:00</span></div>
+        <div class="facility-layout">
+          <section class="panel" aria-labelledby="facility-book-title"><div class="panel-heading"><div><p class="eyebrow">NEW RESERVATION</p><h2 id="facility-book-title">Book an experience</h2></div><span class="panel-icon">⌂</span></div>
+            <form id="facility-form" class="form-grid">
+              <label for="facility-name">Facility<select id="facility-name" name="facility"><option value="Spa treatment" data-price="45">Spa treatment · €45</option><option value="Indoor pool" data-price="0">Indoor pool · complimentary</option><option value="Tennis court" data-price="18">Tennis court · €18</option><option value="Hot tub session" data-price="20">Hot tub session · €20</option><option value="Fitness room" data-price="0">Fitness room · complimentary</option><option value="Horseback trail" data-price="55">Horseback trail · €55</option></select></label>
+              <label for="facility-room">Guest room<select id="facility-room" name="room"><option>204</option><option>108</option><option>312</option><option>215</option></select></label>
+              <label for="facility-time">Time<select id="facility-time" name="time"><option>10:00</option><option>11:30</option><option>14:00</option><option>16:30</option><option>18:00</option></select></label>
+              <button class="primary-button" type="submit">Reserve & simulate charge <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="data-footnote">Chargeable activities add a demo entry to the room folio. Complimentary facilities are reservation-only.</p>
+          </section>
+          <section class="panel schedule-panel" aria-labelledby="schedule-title"><div class="panel-heading"><div><p class="eyebrow">TODAY'S SCHEDULE</p><h2 id="schedule-title">Facility bookings</h2></div><span class="soft-count" id="facility-total">2 bookings</span></div><div id="facility-list" class="schedule-list"></div></section>
+        </div>
+      </section>
+      <footer class="app-footer"><span>Staywell Desk · Concept prototype</span><span>Fictional data · Local browser demo · No backend or multi-device sync</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
