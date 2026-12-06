@@ -7,10 +7,10 @@
   --muted: #71695f;
   --line: rgba(18, 16, 15, 0.14);
   --light-line: rgba(255, 250, 241, 0.16);
-  --accent: #b72b32;
-  --accent-dark: #8f1d25;
-  --gold: #caa766;
-  --radius: 8px;
+  --accent: #b52e35;
+  --accent-dark: #8e2028;
+  --gold: #d3b071;
+  --radius: 12px;
   --shadow: 0 24px 70px rgba(18, 16, 15, 0.16);
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
 }
@@ -21,6 +21,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
@@ -28,6 +29,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   overflow-x: hidden;
+  line-height: 1.5;
 }
 
 img {
@@ -38,6 +40,27 @@ img {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+  padding: 12px 16px;
+  color: var(--paper-strong);
+  background: var(--accent-dark);
+  border-radius: 6px;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
 }
 
 button,
@@ -129,6 +152,12 @@ select {
   cursor: pointer;
   font-size: 14px;
   font-weight: 700;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.header-cta:hover,
+.button:hover {
+  transform: translateY(-2px);
 }
 
 .header-cta {
@@ -168,6 +197,7 @@ select {
   border: 1px solid rgba(255, 250, 241, 0.28);
   border-radius: var(--radius);
   background: transparent;
+  cursor: pointer;
 }
 
 .menu-toggle span {
@@ -193,6 +223,10 @@ select {
   box-shadow: var(--shadow);
 }
 
+.mobile-nav[hidden] {
+  display: none;
+}
+
 .mobile-nav.open {
   display: grid;
   gap: 8px;
@@ -209,7 +243,7 @@ select {
 
 .hero {
   position: relative;
-  min-height: 96vh;
+  min-height: min(940px, 100svh);
   display: grid;
   align-items: end;
   padding: 150px clamp(20px, 5vw, 64px) 72px;
@@ -220,8 +254,8 @@ select {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(12, 11, 10, 0.98) 0%, rgba(12, 11, 10, 0.94) 50%, rgba(12, 11, 10, 0.32) 100%),
-    linear-gradient(0deg, rgba(12, 11, 10, 0.94) 0%, rgba(12, 11, 10, 0.05) 44%),
+    linear-gradient(90deg, rgba(12, 11, 10, 0.96) 0%, rgba(12, 11, 10, 0.84) 48%, rgba(12, 11, 10, 0.18) 100%),
+    linear-gradient(0deg, rgba(12, 11, 10, 0.9) 0%, rgba(12, 11, 10, 0.02) 54%),
     url("assets/hero-sushi.svg") center right / cover;
   transform: scale(1.02);
 }
@@ -240,6 +274,14 @@ select {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.section-label {
+  color: var(--accent-dark);
+}
+
+.section-dark .section-label {
+  color: var(--gold);
 }
 
 h1,
@@ -299,6 +341,7 @@ h3 {
   border: 1px solid rgba(255, 250, 241, 0.18);
   border-radius: var(--radius);
   backdrop-filter: blur(18px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
 }
 
 .hero-card span,
@@ -308,6 +351,15 @@ h3 {
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
+}
+
+.dish-card span,
+.private-panel span {
+  color: var(--accent-dark);
+}
+
+.dark-panel span {
+  color: var(--gold);
 }
 
 .hero-card strong {
@@ -415,6 +467,13 @@ h3 {
   margin-bottom: 28px;
 }
 
+.menu-status {
+  min-height: 22px;
+  margin: -12px 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .filter-button {
   min-height: 40px;
   padding: 0 16px;
@@ -449,9 +508,16 @@ h3 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: 0 14px 38px rgba(18, 16, 15, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.dish-card.hidden {
+.dish-card:hover {
+  border-color: rgba(181, 46, 53, 0.3);
+  box-shadow: 0 20px 46px rgba(18, 16, 15, 0.1);
+  transform: translateY(-2px);
+}
+
+.dish-card[hidden] {
   display: none;
 }
 
@@ -575,6 +641,18 @@ h3 {
   color: rgba(255, 250, 241, 0.84);
 }
 
+.contact-strip a {
+  width: fit-content;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 250, 241, 0.38);
+  text-underline-offset: 4px;
+  transition: color 160ms ease;
+}
+
+.contact-strip a:hover {
+  color: var(--gold);
+}
+
 .reservation-form {
   display: grid;
   gap: 16px;
@@ -602,6 +680,11 @@ h3 {
   border: 1px solid rgba(18, 16, 15, 0.16);
   border-radius: 6px;
   font-size: 15px;
+}
+
+.reservation-form input:focus-visible,
+.reservation-form select:focus-visible {
+  outline-color: var(--accent);
 }
 
 .form-message {
@@ -644,16 +727,17 @@ h3 {
   }
 
   .hero {
-    min-height: 92vh;
+    min-height: max(760px, 92svh);
     align-items: center;
     padding-top: 124px;
+    padding-bottom: 48px;
   }
 
   .hero-card {
     position: relative;
     right: auto;
     bottom: auto;
-    margin-top: 44px;
+    margin-top: 36px;
   }
 
   .intro,
@@ -677,6 +761,10 @@ h3 {
 }
 
 @media (max-width: 700px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
   .site-header {
     padding-inline: 16px;
   }
@@ -695,6 +783,12 @@ h3 {
     padding-inline: 16px;
   }
 
+  .hero {
+    min-height: 100svh;
+    padding-top: 112px;
+    padding-bottom: 40px;
+  }
+
   h1 {
     max-width: 340px;
     font-size: 42px;
@@ -708,11 +802,11 @@ h3 {
   }
 
   .hero-content {
-    max-width: 340px;
+    max-width: 440px;
   }
 
   .hero-copy {
-    max-width: 340px;
+    max-width: 440px;
     font-size: 16px;
   }
 
@@ -725,14 +819,14 @@ h3 {
   }
 
   .dish-card {
-    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-columns: 84px minmax(0, 1fr);
     gap: 14px;
     padding: 12px;
   }
 
   .dish-card img {
-    width: 92px;
-    height: 92px;
+    width: 84px;
+    height: 84px;
   }
 
   .dish-card strong {
@@ -754,5 +848,14 @@ h3 {
 
   .site-footer {
     display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

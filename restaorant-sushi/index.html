@@ -3,16 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kizuna Sushi House | Premium Restaurant Website Template</title>
+    <title>Kizuna Sushi House | Seasonal Sushi &amp; Omakase</title>
     <meta
       name="description"
-      content="A professional, responsive sushi restaurant website template with menu filtering, reservation flow, and premium editorial design."
+      content="Discover seasonal sushi, chef-led omakase, and intimate private dining at Kizuna Sushi House."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header" data-header>
-      <a class="brand" href="#top" aria-label="Kizuna Sushi House home">
+      <a class="brand" href="#main-content" aria-label="Kizuna Sushi House home">
         <span class="brand-mark">季</span>
         <span>
           <strong>Kizuna</strong>
@@ -26,27 +27,34 @@
         <a href="#reserve">Reserve</a>
       </nav>
       <a class="header-cta" href="#reserve">Book a Table</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
         <span></span>
         <span></span>
       </button>
     </header>
 
-    <nav class="mobile-nav" id="mobile-menu" data-mobile-nav aria-label="Mobile navigation">
+    <nav class="mobile-nav" id="mobile-menu" data-mobile-nav aria-label="Mobile navigation" hidden>
       <a href="#menu">Menu</a>
       <a href="#omakase">Omakase</a>
       <a href="#private">Private Dining</a>
       <a href="#reserve">Reserve</a>
     </nav>
 
-    <main id="top">
+    <main id="main-content">
       <section class="hero section-dark">
         <div class="hero-media" aria-hidden="true"></div>
         <div class="hero-content">
-          <p class="fine-print">Tokyo technique, coastal ingredients, intimate service</p>
-          <h1>Premium sushi dining shaped for memorable evenings.</h1>
+          <p class="fine-print">Seasonal sushi · intimate counter · thoughtful hospitality</p>
+          <h1>A quieter kind of extraordinary.</h1>
           <p class="hero-copy">
-            A refined website model for sushi restaurants, omakase counters, and boutique dining rooms ready to present a polished online brand.
+            At Kizuna, each piece is shaped by the season and served with care. Settle in at the counter for a meal worth taking your time over.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#reserve">Reserve Now</a>
@@ -54,33 +62,33 @@
           </div>
         </div>
         <aside class="hero-card" aria-label="Tonight's tasting">
-          <span>Tonight</span>
+          <span>At the counter</span>
           <strong>12-course omakase</strong>
-          <p>Bluefin akami, Hokkaido scallop, yuzu kosho, hand-fired tamago.</p>
+          <p>A considered progression of the day’s finest fish, warm rice, and house-made accompaniments.</p>
         </aside>
       </section>
 
       <section class="intro">
         <div>
-          <p class="section-label">Designed to sell the experience</p>
-          <h2>A restaurant website model that feels ready for a real opening night.</h2>
+          <p class="section-label">The Kizuna experience</p>
+          <h2>Good food. Unhurried evenings. A seat saved just for you.</h2>
         </div>
         <div class="intro-copy">
           <p>
-            Kizuna is built as a premium template with clear conversion paths, editorial food presentation, elegant menu cards, and reservation-ready details.
+            Our kitchen brings Japanese technique together with ingredients at their best. Come for a few plates or stay for the full chef-led tasting.
           </p>
           <dl class="stats">
             <div>
-              <dt>5</dt>
-              <dd>Core page sections</dd>
+              <dt>12</dt>
+              <dd>Seasonal tasting courses</dd>
             </div>
             <div>
-              <dt>3</dt>
-              <dd>Menu filters</dd>
+              <dt>14</dt>
+              <dd>Seats at the chef’s counter</dd>
             </div>
             <div>
-              <dt>100%</dt>
-              <dd>Responsive layout</dd>
+              <dt>6</dt>
+              <dd>Evenings open each week</dd>
             </div>
           </dl>
         </div>
@@ -89,32 +97,33 @@
       <section class="feature-grid" aria-label="Restaurant highlights">
         <article>
           <span class="feature-number">01</span>
-          <h3>Omakase Story</h3>
-          <p>Position the restaurant around craft, chef authority, and seasonal tasting experiences.</p>
+          <h3>Seasonal by nature</h3>
+          <p>Our menu follows the catch and the harvest, with each ingredient treated simply and thoughtfully.</p>
         </article>
         <article>
           <span class="feature-number">02</span>
-          <h3>Menu Showcase</h3>
-          <p>Sell signature rolls, nigiri, and tasting sets with polished pricing and category filters.</p>
+          <h3>Made at the counter</h3>
+          <p>Watch each piece come together, from carefully seasoned rice to the final brush of nikiri.</p>
         </article>
         <article>
           <span class="feature-number">03</span>
-          <h3>Reservation Path</h3>
-          <p>Guide guests from appetite to action with a refined booking form and confirmation state.</p>
+          <h3>Room to gather</h3>
+          <p>Join us for a date night, a celebration, or a private dinner made personal to your party.</p>
         </article>
       </section>
 
       <section class="menu-section" id="menu">
         <div class="section-heading">
           <p class="section-label">Signature menu</p>
-          <h2>Curated dishes with clean, premium presentation.</h2>
+          <h2>A few favorites from the kitchen.</h2>
         </div>
         <div class="menu-controls" role="group" aria-label="Filter menu items">
-          <button class="filter-button active" type="button" data-filter="all">All</button>
-          <button class="filter-button" type="button" data-filter="nigiri">Nigiri</button>
-          <button class="filter-button" type="button" data-filter="rolls">Rolls</button>
-          <button class="filter-button" type="button" data-filter="tasting">Tasting</button>
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="nigiri" aria-pressed="false">Nigiri</button>
+          <button class="filter-button" type="button" data-filter="rolls" aria-pressed="false">Rolls</button>
+          <button class="filter-button" type="button" data-filter="tasting" aria-pressed="false">Tasting</button>
         </div>
+        <p class="menu-status" data-filter-message role="status" aria-live="polite">Showing all 4 dishes.</p>
         <div class="menu-list" data-menu-list>
           <article class="dish-card" data-category="nigiri">
             <img src="assets/nigiri.svg" alt="Assorted nigiri on a ceramic plate" />
@@ -159,9 +168,9 @@
         <div class="omakase-image"></div>
         <div class="omakase-copy">
           <p class="section-label">Chef-led counter</p>
-          <h2>Every course is paced, explained, and served at its best temperature.</h2>
+          <h2>Every course, in its own time.</h2>
           <p>
-            The template balances cinematic food imagery with practical restaurant details: seating times, tasting format, dietary notes, and a confident call to book.
+            Take your place at the counter and let our chefs guide you through the evening. Each course is served at just the right moment, with a little story behind every bite.
           </p>
           <ul class="check-list">
             <li>Two nightly seatings at 6:00 PM and 8:30 PM</li>
@@ -174,7 +183,7 @@
       <section class="private" id="private">
         <div class="section-heading">
           <p class="section-label">Events and private dining</p>
-          <h2>An elegant section for celebrations, tastings, and corporate dinners.</h2>
+          <h2>Bring your favorite people together.</h2>
         </div>
         <div class="private-layout">
           <article class="private-panel">
@@ -194,24 +203,34 @@
       <section class="reservation section-dark" id="reserve">
         <div class="reservation-copy">
           <p class="section-label">Reservations</p>
-          <h2>Turn interest into bookings with a calm, polished form.</h2>
+          <h2>We’ll save you a place.</h2>
           <p>
-            This demo includes a working front-end confirmation state so potential buyers can feel the guest journey immediately.
+            Share a few details about your visit. This preview will confirm your request on screen; please contact the restaurant directly for a live reservation.
           </p>
           <div class="contact-strip">
             <span>Open Tue-Sun</span>
             <span>5:00 PM - 11:00 PM</span>
-            <span>hello@kizunasushi.com</span>
+            <a href="mailto:hello@kizunasushi.com">hello@kizunasushi.com</a>
           </div>
         </div>
         <form class="reservation-form" data-reservation-form>
           <label>
             Name
-            <input name="name" type="text" placeholder="Your name" required />
+            <input name="name" type="text" placeholder="Your name" autocomplete="name" required />
           </label>
           <label>
             Date
             <input name="date" type="date" required />
+          </label>
+          <label>
+            Preferred time
+            <select name="time" required>
+              <option value="">Choose a seating</option>
+              <option value="5:30 PM">5:30 PM</option>
+              <option value="6:00 PM">6:00 PM</option>
+              <option value="7:30 PM">7:30 PM</option>
+              <option value="8:30 PM">8:30 PM</option>
+            </select>
           </label>
           <label>
             Guests
@@ -232,7 +251,7 @@
               <option>Private event</option>
             </select>
           </label>
-          <button class="button primary full" type="submit">Request Reservation</button>
+          <button class="button primary full" type="submit">Request a table</button>
           <p class="form-message" data-form-message role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -246,8 +265,8 @@
           <small>Sushi House</small>
         </span>
       </div>
-      <p>Premium sushi restaurant website model for sale. Built for easy customization and fast preview.</p>
-      <a href="#top">Back to top</a>
+      <p>Seasonal sushi and thoughtful hospitality, shared around one table.</p>
+      <a href="#main-content">Back to top</a>
     </footer>
 
     <script src="script.js"></script>
