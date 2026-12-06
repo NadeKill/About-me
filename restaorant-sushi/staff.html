@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Private local service dashboard for Kizuna Sushi House restaurant staff."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Service Floor | Kizuna Sushi House</title>
+    <link rel="stylesheet" href="staff.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#staff-main">Skip to dashboard</a>
+    <header class="staff-header">
+      <a class="brand" href="/" aria-label="Kizuna Sushi House guest site">
+        <span class="brand-mark">季</span>
+        <span>
+          <strong>Kizuna</strong>
+          <small>Sushi House</small>
+        </span>
+      </a>
+      <div class="header-links">
+        <span class="service-indicator"><span></span> Local service</span>
+        <a href="/">Guest site <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main class="staff-main" id="staff-main">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Restaurant staff · Service floor</p>
+          <h1>Good evening.</h1>
+          <p class="page-intro">A shared view of the floor, the kitchen, and every open check.</p>
+        </div>
+        <button class="button button-outline" type="button" data-refresh>Refresh floor</button>
+      </div>
+
+      <p class="notice" data-notice role="status" aria-live="polite" hidden></p>
+
+      <section class="summary-grid" aria-label="Service overview" data-summary></section>
+
+      <div class="dashboard-grid">
+        <section class="panel floor-panel" aria-labelledby="floor-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Live seating</p>
+              <h2 id="floor-title">The floor</h2>
+            </div>
+            <span class="updated-label" data-updated>Connecting…</span>
+          </div>
+          <div class="floor-map" data-floor aria-label="Selectable restaurant floor plan"></div>
+          <div class="floor-legend" aria-label="Table status legend">
+            <span><i class="legend-dot open-dot"></i>Open</span>
+            <span><i class="legend-dot occupied-dot"></i>Seated</span>
+            <span><i class="legend-dot selected-dot"></i>Selected</span>
+          </div>
+          <p class="floor-hint">Choose a table to seat guests, add an order, or review its check.</p>
+        </section>
+
+        <section class="panel table-panel" aria-labelledby="table-panel-title" data-table-panel>
+          <div class="empty-selection">
+            <span class="empty-mark" aria-hidden="true">季</span>
+            <p class="eyebrow">Table details</p>
+            <h2 id="table-panel-title">Select a table</h2>
+            <p>Choose any table on the floor plan to see its guests, order, and service history.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Service log</p>
+            <h2 id="history-title">Recent activity</h2>
+          </div>
+          <p class="panel-aside">Seating · orders · deliveries · table moves · paid checks</p>
+        </div>
+        <div class="activity-list" data-activity></div>
+        <div class="paid-history-section">
+          <div class="section-rule"><span>Paid check history</span><span>Latest 8</span></div>
+          <div class="paid-history" data-paid-history></div>
+          <div data-receipt-preview aria-live="polite"></div>
+        </div>
+      </section>
+
+      <p class="dashboard-footnote">
+        Demo service board · Totals show menu prices only; tax and service are not included. Marking a check paid does not process a payment.
+      </p>
+    </main>
+    <script src="staff.js"></script>
+  </body>
+</html>
