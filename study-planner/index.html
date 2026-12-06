@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f2ff" />
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="planner-shell">
+    <header class="topbar">
+      <a class="back-link" href="../project.html">← Back to projects</a>
+      <span class="local-note"><span class="save-dot" aria-hidden="true"></span> Saved on this device</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR STUDY SPACE</p>
+      <h1 id="page-title">Make room for <span>progress.</span></h1>
+      <p class="hero-copy">A little structure goes a long way. Keep your subjects, deadlines, and next steps in one calm place.</p>
+    </section>
+
+    <section class="overview" aria-label="Study overview">
+      <article class="stat-card">
+        <span class="stat-icon icon-lilac" aria-hidden="true">✦</span>
+        <div><p class="stat-label">Total tasks</p><p class="stat-value" id="total-count">0</p></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon icon-green" aria-hidden="true">✓</span>
+        <div><p class="stat-label">Completed</p><p class="stat-value" id="completed-count">0</p></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon icon-peach" aria-hidden="true">◷</span>
+        <div><p class="stat-label">Due today</p><p class="stat-value" id="today-count">0</p></div>
+      </article>
+    </section>
+
+    <div class="workspace">
+      <section class="panel task-panel" aria-labelledby="tasks-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR CHECKLIST</p>
+            <h2 id="tasks-heading">Study tasks</h2>
+          </div>
+          <span class="task-total" id="visible-count">0 tasks</span>
+        </div>
+
+        <div class="filters">
+          <label class="sr-only" for="search-tasks">Search tasks and subjects</label>
+          <input id="search-tasks" class="search-input" type="search" placeholder="Search tasks or subjects" autocomplete="off" />
+          <label class="sr-only" for="status-filter">Filter tasks by status</label>
+          <select id="status-filter" class="filter-select">
+            <option value="all">All tasks</option>
+            <option value="active">In progress</option>
+            <option value="completed">Completed</option>
+          </select>
+          <label class="sr-only" for="subject-filter">Filter tasks by subject</label>
+          <select id="subject-filter" class="filter-select">
+            <option value="all">All subjects</option>
+          </select>
+        </div>
+
+        <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+        <div class="task-list" id="task-list"></div>
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">✎</span>
+          <h3 id="empty-title">A fresh start</h3>
+          <p id="empty-copy">Add your first study task and make today count.</p>
+        </div>
+      </section>
+
+      <aside class="panel form-panel" aria-labelledby="form-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" id="form-eyebrow">PLAN AHEAD</p>
+            <h2 id="form-heading">Add a task</h2>
+          </div>
+          <span class="form-sparkle" aria-hidden="true">✳</span>
+        </div>
+
+        <form id="task-form">
+          <label for="task-title">Task</label>
+          <input id="task-title" name="title" type="text" maxlength="120" placeholder="e.g. Review chapter 4" required />
+
+          <label for="task-subject">Subject</label>
+          <input id="task-subject" name="subject" type="text" maxlength="60" placeholder="e.g. Biology" required />
+
+          <div class="form-row">
+            <div>
+              <label for="task-date">Due date</label>
+              <input id="task-date" name="dueDate" type="date" />
+            </div>
+            <div>
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="primary-button" id="save-button" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+            <button class="cancel-button" id="cancel-edit" type="button" hidden>Cancel</button>
+          </div>
+        </form>
+
+        <div class="tip-card">
+          <span aria-hidden="true">☼</span>
+          <p><strong>Small steps, steady focus.</strong><br />Break big goals into tasks you can finish today.</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer>Built for your next small win.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
